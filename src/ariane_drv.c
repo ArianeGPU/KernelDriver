@@ -56,6 +56,7 @@ static const struct file_operations ariane_drm_fops = {
 	.poll = drm_poll,
 	.read = drm_read,
 	.llseek = noop_llseek,
+	.fop_flags = FOP_UNSIGNED_OFFSET,
 };
 
 static const struct drm_driver ariane_drm_driver = {
