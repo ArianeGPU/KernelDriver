@@ -1,7 +1,11 @@
 #ifndef ARIANE_REGS_H
 #define ARIANE_REGS_H
 
+#ifdef __KERNEL__
+#include <linux/types.h>
+#else
 #include <stdint.h>
+#endif
 
 #ifdef __cplusplus
 extern "C"
@@ -55,7 +59,7 @@ extern "C"
 #define ARIANE_MSIX_VEC_COMPLETE 0u
 #define ARIANE_MSIX_VEC_FAULT 1u
 
-	typedef enum ArianeFaultCode
+	typedef enum ariane_fault_code
 	{
 		ARIANE_FAULT_NONE = 0,
 		ARIANE_FAULT_ILLEGAL_INSTRUCTION = 100,
@@ -73,9 +77,9 @@ extern "C"
 		ARIANE_FAULT_INVALID_RING_CONFIG = 121,
 		ARIANE_FAULT_INVALID_COMMAND = 122,
 		ARIANE_FAULT_OUT_OF_HOST_MEMORY = 123,
-	} ArianeFaultCode;
+	} ariane_fault_code;
 
-	typedef enum ArianeRingOpcode
+	typedef enum ariane_ring_opcode
 	{
 		ARIANE_CMD_NOP = 0,
 		ARIANE_CMD_FENCE = 1,
@@ -84,10 +88,10 @@ extern "C"
 		ARIANE_CMD_COPY_VRAM = 4,
 		ARIANE_CMD_FILL_VRAM = 5,
 		ARIANE_CMD_DISPATCH = 6,
-	} ArianeRingOpcode;
+	} ariane_ring_opcode;
 
 	// Fixed 64 byte ring command descriptor in guest DMA memory
-	typedef struct ArianeRingCmd
+	typedef struct ariane_ring_cmd
 	{
 		uint32_t opcode;
 		uint32_t flags;
@@ -135,7 +139,7 @@ extern "C"
 
 			uint8_t raw[56];
 		} u;
-	} ArianeRingCmd;
+	} ariane_ring_cmd;
 
 #ifdef __cplusplus
 }
